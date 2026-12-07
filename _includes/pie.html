@@ -9,3 +9,12 @@
   <p><span class="dorado">PEI. Ing. Roberto Mora Castro</span></p>
   <p class="fecha" id="fechaHoy"></p>
 </footer>
+
+<script>
+  // Guarda el sitio en el dispositivo para usarlo sin internet
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    });
+  }
+</script>

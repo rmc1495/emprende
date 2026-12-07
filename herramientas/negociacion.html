@@ -673,5 +673,13 @@ function spawnConfetti(color){
 }
 </script>
 
+<script>
+  // Guarda el sitio en el dispositivo para usarlo sin internet
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    });
+  }
+</script>
 </body>
 </html>
