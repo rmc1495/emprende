@@ -218,8 +218,17 @@
   .carrusel .pista img{
     flex:0 0 100%;
     width:100%;height:100%;
-    object-fit:cover;
+    object-fit:contain;   /* la foto completa, sin cortar cabezas en las verticales */
+    background:#0b0e1f;
   }
+  /* Con muchas fotos, en lugar de puntos se muestra el número */
+  .carrusel .numero{
+    position:absolute;bottom:.8rem;left:50%;transform:translateX(-50%);
+    background:rgba(20,35,92,.8);color:#fff;
+    font-size:.88rem;font-weight:600;letter-spacing:.05em;
+    padding:.15rem .8rem;border-radius:999px;z-index:2;
+  }
+  .carrusel .numero[hidden]{display:none}
   .carrusel .flecha{
     position:absolute;top:50%;transform:translateY(-50%);
     background:rgba(20,35,92,.75);
@@ -251,6 +260,9 @@
   }
   .carrusel .vacio[hidden]{display:none}
   .carrusel .pista img{cursor:zoom-in}
+  .carrusel:focus-visible{outline:3px solid var(--dorado);outline-offset:3px}
+  .documentos a.enlace-galeria{background:var(--dorado);color:var(--azul);box-shadow:inset 0 -3px 0 var(--azul)}
+  .documentos a.enlace-galeria:hover,.documentos a.enlace-galeria:focus-visible{background:#d8b43c}
 
   /* ── Visor de foto ampliada ── */
   .visor{
@@ -339,15 +351,17 @@
 
 <main>
   <div class="galeria-docs">
-    <div class="carrusel" id="carrusel" aria-roledescription="carrusel" aria-label="Galería de fotografías de la Expotécnica">
+    <div class="carrusel" id="carrusel" aria-roledescription="carrusel" aria-label="Galería de fotografías de la Expotécnica" tabindex="0">
       <div class="pista" id="pista"></div>
       <button class="flecha izq" id="flechaIzq" aria-label="Fotografía anterior">‹</button>
       <button class="flecha der" id="flechaDer" aria-label="Fotografía siguiente">›</button>
       <div class="puntos" id="puntos"></div>
-      <p class="vacio" id="vacio" hidden>Aún no hay fotografías en la galería.<br>Suba imágenes a la carpeta <strong>galeria/</strong> con los nombres foto1.jpg, foto2.jpg…</p>
+      <p class="numero" id="numero" aria-live="polite" hidden></p>
+      <p class="vacio" id="vacio" hidden>Aún no hay fotografías en la galería.</p>
     </div>
 
     <div class="documentos" role="navigation" aria-label="Documentos oficiales">
+      <a href="galeria.html" class="enlace-galeria" id="verGaleria">Ver la galería de fotos</a>
       <a href="https://adminmepcr-my.sharepoint.com/:b:/g/personal/luis_mora_castro_mep_go_cr/IQAnJd-px9NbSorEEVMspTJAARXWqJvpC6EgKwkoneLWl4o">Presentación Lineamientos</a>
       <a href="https://adminmepcr-my.sharepoint.com/:b:/g/personal/luis_mora_castro_mep_go_cr/IQA_DDQgAJbWTqPfSxnYwUaXAdGWfTrucAIdg8Lz2Tp2T5M">Lineamientos 2026</a>
       <a href="https://adminmepcr-my.sharepoint.com/:w:/g/personal/luis_mora_castro_mep_go_cr/IQDWPzo18UV9TqNIL-40NygIAUZuqKrvZ3ANi1luH3qOS6k?e=zYFCCw">Portada Oficial Expotécnica</a>
@@ -357,6 +371,8 @@
 </main>
 
 {% include pie.html %}
+
+{% include fotos-galeria.html %}
 
 <div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Fotografía ampliada">
   <button class="cerrar" id="visorCerrar" aria-label="Cerrar">✕</button>
@@ -388,51 +404,14 @@
     }
   });
 
-  /* ══════════ Carrusel automático desde la carpeta galeria/ ══════════
-     Cómo funciona: busca imágenes llamadas foto1, foto2, foto3…
-     (con extensión .jpg, .jpeg, .png o .webp) dentro de galeria/.
-     Para agregar fotos, solo súbalas a esa carpeta con el número
-     siguiente. No hay que tocar ningún código. */
-  const EXTENSIONES = ['webp','jpg','jpeg','png'];
-  const MAXIMO = 100;   // tope de fotos a buscar
-  const LOTE = 10;      // cuántas se verifican en paralelo
-  let extPreferida = null; // recuerda la extensión que funcionó para probarla primero
+  /* ══════════ Carrusel con las fotos del año más reciente ══════════
+     Las fotos salen de las carpetas galeria/2023, galeria/2024…
+     El sitio arma la lista solo, en la variable GALERIA.
+     Para agregar fotos vea galeria/LEEME.txt */
+  const aniosConFotos = Object.keys(GALERIA).filter(a => GALERIA[a].length).sort();
+  const anioCarrusel = aniosConFotos[aniosConFotos.length - 1];
 
-  function probarImagen(n){
-    return new Promise(resolver => {
-      const orden = extPreferida
-        ? [extPreferida, ...EXTENSIONES.filter(e => e !== extPreferida)]
-        : EXTENSIONES;
-      let i = 0;
-      function intentar(){
-        if (i >= orden.length) return resolver(null);
-        const img = new Image();
-        const ruta = `galeria/foto${n}.${orden[i]}`;
-        img.onload = () => { extPreferida = orden[i]; resolver(ruta); };
-        img.onerror = () => { i++; intentar(); };
-        img.src = ruta;
-      }
-      intentar();
-    });
-  }
-
-  async function cargarGaleria(){
-    const rutas = [];
-    for (let inicio = 1; inicio <= MAXIMO; inicio += LOTE){
-      // Verificar un lote completo en paralelo (mucho más rápido que una por una)
-      const numeros = [];
-      for (let n = inicio; n < inicio + LOTE && n <= MAXIMO; n++) numeros.push(n);
-      const resultados = await Promise.all(numeros.map(probarImagen));
-      let corte = false;
-      for (const ruta of resultados){
-        if (!ruta){ corte = true; break; }  // primer número faltante: fin de la galería
-        rutas.push(ruta);
-      }
-      if (corte) break;
-    }
-    construirCarrusel(rutas);
-  }
-
+  const MAX_PUNTOS = 10;   // con más fotos se muestra "3 / 22" en lugar de puntos
   let indice = 0, total = 0, temporizador = null;
   const pista = document.getElementById('pista');
   const puntos = document.getElementById('puntos');
@@ -447,10 +426,12 @@
     }
     rutas.forEach((ruta, i) => {
       const img = document.createElement('img');
-      img.src = ruta;
-      img.alt = `Fotografía ${i+1} de la Expotécnica`;
+      img.src = encodeURI(ruta);
+      img.alt = `Fotografía ${i+1} de la Expotécnica ${anioCarrusel}`;
       img.loading = i === 0 ? 'eager' : 'lazy';
+      img.decoding = 'async';
       pista.appendChild(img);
+      if (total > MAX_PUNTOS) return;
       const p = document.createElement('button');
       p.setAttribute('aria-label', `Ir a la fotografía ${i+1}`);
       p.addEventListener('click', () => { irA(i); reiniciarAuto(); });
@@ -465,6 +446,9 @@
     pista.style.transform = `translateX(-${indice * 100}%)`;
     puntos.querySelectorAll('button').forEach((b, j) =>
       b.setAttribute('aria-current', j === indice ? 'true' : 'false'));
+    const numero = document.getElementById('numero');
+    numero.hidden = total <= MAX_PUNTOS;
+    numero.textContent = `${indice + 1} / ${total}`;
   }
 
   function iniciarAuto(){
@@ -493,7 +477,19 @@
     toqueX = null;
   }, {passive:true});
 
-  cargarGaleria();
+  construirCarrusel(anioCarrusel ? GALERIA[anioCarrusel].map(f => f.foto) : []);
+
+  // Pausar el avance automático si la pestaña no está a la vista
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) clearInterval(temporizador);
+    else if (!visor.classList.contains('activo')) reiniciarAuto();
+  });
+
+  // Flechas del teclado cuando el carrusel tiene el foco
+  carrusel.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft'){ irA(indice - 1); reiniciarAuto(); }
+    if (e.key === 'ArrowRight'){ irA(indice + 1); reiniciarAuto(); }
+  });
 
   /* ══════════ Visor de foto ampliada ══════════ */
   const visor = document.getElementById('visor');

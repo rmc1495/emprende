@@ -1,0 +1,40 @@
+{%- comment -%}
+  Lista de fotos de la galería, armada por Jekyll al publicar el sitio.
+  Busca todas las imágenes dentro de galeria/<año>/ y su miniatura en galeria/miniaturas/<año>/.
+  Deja en la página la variable GALERIA, por ejemplo
+    { "2026": [ { "foto": "/galeria/2026/foto1.webp", "mini": "/galeria/miniaturas/2026/foto1.webp" } ], "2027": [] }
+  Un año aparece apenas su carpeta tiene algún archivo, aunque sea solo LEEME.txt.
+{%- endcomment -%}
+{%- assign extensiones = ".jpg|.jpeg|.png|.webp|.gif" | split: "|" -%}
+{%- assign todos = site.static_files | where_exp: "f", "f.path contains '/galeria/'" -%}
+{%- assign rutas = todos | map: "path" | join: "|" | prepend: "|" | append: "|" -%}
+{%- assign anios = "" -%}
+{%- for f in todos -%}
+  {%- assign partes = f.path | split: "/" -%}
+  {%- if partes.size == 4 and partes[2].size == 4 -%}
+    {%- assign numero = partes[2] | plus: 0 -%}
+    {%- if numero > 1999 -%}{%- assign anios = anios | append: partes[2] | append: "|" -%}{%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign anios = anios | split: "|" | uniq | sort -%}
+<script>
+  const GALERIA = {
+  {%- for anio in anios %}
+    {{ anio | jsonify }}: [
+    {%- for f in todos -%}
+      {%- assign partes = f.path | split: "/" -%}
+      {%- assign ext = f.extname | downcase -%}
+      {%- if partes.size == 4 and partes[2] == anio and extensiones contains ext -%}
+        {%- assign mini = f.path | replace_first: "/galeria/", "/galeria/miniaturas/" | replace: f.extname, ".webp" -%}
+        {%- assign buscar = mini | prepend: "|" | append: "|" -%}
+        {%- unless rutas contains buscar -%}{%- assign mini = f.path -%}{%- endunless %}
+      { "foto": {{ f.path | jsonify }}, "mini": {{ mini | jsonify }} },
+      {%- endif -%}
+    {%- endfor %}
+    ],
+  {%- endfor %}
+  };
+  // Ordena las fotos por nombre, con foto2 antes que foto10
+  Object.values(GALERIA).forEach(lista => lista.sort((a, b) =>
+    a.foto.localeCompare(b.foto, 'es', { numeric: true, sensitivity: 'base' })));
+</script>

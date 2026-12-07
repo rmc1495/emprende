@@ -1,12 +1,33 @@
-CÓMO AGREGAR FOTOS AL CARRUSEL
-==============================
-1. Suba sus imágenes a esta carpeta (galeria/).
-2. Nómbrelas en orden: foto1.jpg, foto2.jpg, foto3.jpg...
-   (también sirven .jpeg, .png o .webp)
-3. ¡Listo! El carrusel las carga solo, no hay que tocar código.
+CÓMO SUBIR FOTOS A LA GALERÍA
+=============================
 
-IMPORTANTE: la numeración no puede saltarse números.
-Si existe foto1 y foto3 pero no foto2, el carrusel se
-detiene en foto1. Máximo: 60 fotos.
+Cada año tiene su carpeta. galeria/2023, galeria/2024, galeria/2025, galeria/2026, galeria/2027
 
-Consejo: fotos horizontales (más anchas que altas) se ven mejor.
+1. En GitHub abra la carpeta del año, por ejemplo galeria/2026
+2. Toque el botón "Add file" y luego "Upload files"
+3. Arrastre las fotos o búsquelas con "choose your files"
+4. Abajo toque el botón verde "Commit changes"
+
+Listo. No hay que cambiarles el nombre ni tocar código.
+
+Unos minutos después GitHub achica las fotos solo. Las gira bien,
+las pasa a formato .webp y les borra la ubicación GPS del celular.
+Por eso, si vuelve a la carpeta, verá que cambiaron a .webp
+Eso es normal.
+
+Las fotos aparecen en la página Galería y en el carrusel de Expotécnica.
+El carrusel muestra el año más reciente que tenga fotos.
+
+PARA AGREGAR UN AÑO NUEVO, por ejemplo 2028
+1. Abra la carpeta galeria
+2. Toque "Add file" y luego "Create new file"
+3. En el nombre escriba  2028/LEEME.txt  y en el contenido cualquier texto
+4. Toque "Commit changes"
+El año aparece solo en la página Galería.
+
+PARA BORRAR UNA FOTO
+Ábrala en GitHub, toque los tres puntos de arriba a la derecha
+y elija "Delete file". Su miniatura se borra sola.
+
+La carpeta galeria/miniaturas la maneja GitHub. No hace falta tocarla.
+Consejo: las fotos horizontales se ven mejor en el carrusel.
