@@ -1,6 +1,8 @@
 {
   "name": "COTE EMPRENDE · Emprendimiento e Innovación",
   "short_name": "COTE EMPRENDE",
+  "start_url": "/index.html",
+  "scope": "/",
   "icons": [
     {
       "src": "img/android-chrome-192x192.png",
