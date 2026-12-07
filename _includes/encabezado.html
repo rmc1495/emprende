@@ -1,23 +1,20 @@
 {%- comment -%}
   Franja tricolor, logos, título y menú principal.
+  Los estilos están en css/sitio.css.
   Parámetros
     pagina    archivo de la página actual, para marcarla en el menú
     raiz      "/" en páginas que pueden abrirse desde cualquier carpeta, como 404.html
-    variante  "herramientas" usa las clases propias de esa página
+    variante  "herramientas" usa div en lugar de header, porque esa página tiene su propio header
 {%- endcomment -%}
 {%- assign raiz = include.raiz | default: "" -%}
 {%- if include.variante == "herramientas" -%}
-  {%- assign abre = 'div class="sitio-header"' -%}
-  {%- assign cierra = "div" -%}
-  {%- assign clase_nav = ' class="menu-sitio"' -%}
+  {%- assign etiqueta = "div" -%}
 {%- else -%}
-  {%- assign abre = "header" -%}
-  {%- assign cierra = "header" -%}
-  {%- assign clase_nav = "" -%}
+  {%- assign etiqueta = "header" -%}
 {%- endif -%}
 <div class="tricolor" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
 
-<{{ abre }}>
+<{{ etiqueta }} class="sitio-header">
   <div class="logos">
     <img src="{{ raiz }}img/escudo.jpg" alt="Escudo del Colegio Técnico Profesional de Educación Comercial y de Servicios, 1978" class="escudo">
     <img src="{{ raiz }}img/mep.jpg" alt="Ministerio de Educación Pública, Gobierno de Costa Rica" class="mep">
@@ -25,9 +22,9 @@
   </div>
   <h1>Emprendimiento e Innovación</h1>
   <p class="sub">Colegio Técnico Profesional de Educación Comercial y de Servicios</p>
-</{{ cierra }}>
+</{{ etiqueta }}>
 
-<nav{{ clase_nav }} id="menu" aria-label="Menú principal">
+<nav class="menu-sitio" id="menu" aria-label="Menú principal">
   <div class="nav-inner">
     <button class="menu-toggle" id="botonMenu" aria-expanded="false" aria-controls="listaMenu">
       <span class="etiqueta">Menú</span>

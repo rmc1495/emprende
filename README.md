@@ -19,6 +19,7 @@ Para quitar una sección, borre su bloque completo. Para cambiar el orden, mueva
 
 - Los logos, el título y el menú están en `_includes/encabezado.html`
 - La franja de abajo y el pie con el nombre y la fecha están en `_includes/pie.html`
+- Los colores, tamaños y letras de esas piezas están en `css/sitio.css`
 
 Lo que cambie ahí aparece en todas las páginas principales.
 
