@@ -11,7 +11,7 @@
   funcione sin internet aunque el estudiante nunca la haya abierto.
 */
 
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CACHE = 'cote-emprende-' + VERSION;
 
 const PAGINAS = [
@@ -20,6 +20,7 @@ const PAGINAS = [
   '/herramientas.html',
   '/materiales.html',
   '/expotecnica.html',
+  '/galeria.html',
   '/404.html',
   '/css/sitio.css',
   '/herramientas/calculadoracostos.html',

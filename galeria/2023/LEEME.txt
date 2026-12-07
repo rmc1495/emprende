@@ -1,0 +1,3 @@
+Suba aquí las fotos de la Expotécnica 2023.
+Pueden tener cualquier nombre. GitHub las achica solo en unos minutos.
+Las instrucciones completas están en galeria/LEEME.txt

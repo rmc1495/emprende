@@ -41,6 +41,10 @@ Las visitas se cuentan con GoatCounter y se ven en https://rmc1495.goatcounter.c
 
 No usa cookies ni guarda datos personales. Si agrega una herramienta nueva, copie al final de ella, antes de `</body>`, la línea que empieza con `<script data-goatcounter` que tienen las demás.
 
-## Fotos del carrusel
+## Galería de fotos
 
-Las instrucciones están en `galeria/LEEME.txt`.
+Cada año tiene su carpeta dentro de `galeria/`, por ejemplo `galeria/2026/`. Para subir fotos abra la carpeta del año en GitHub, toque **Add file** y luego **Upload files**, arrastre las fotos y toque **Commit changes**. No hay que cambiarles el nombre.
+
+Unos minutos después GitHub las achica solo, las gira bien y les borra la ubicación GPS del celular. Eso lo hace `.github/workflows/fotos.yml` y se puede ver en la pestaña **Actions**.
+
+Las fotos aparecen en la página Galería, ordenadas por año, y el carrusel de Expotécnica muestra el año más reciente que tenga fotos. Las instrucciones completas, incluso cómo agregar un año nuevo, están en `galeria/LEEME.txt`.

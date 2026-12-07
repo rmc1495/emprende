@@ -1,0 +1,337 @@
+---
+---
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COTE EMPRENDE - Galería Expotécnica</title>
+<meta name="description" content="Fotografías de la Expotécnica del Colegio Técnico Profesional de Educación Comercial y de Servicios, ordenadas por año.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="COTE EMPRENDE">
+<meta property="og:locale" content="es_CR">
+<meta property="og:title" content="Galería Expotécnica · COTE EMPRENDE">
+<meta property="og:description" content="Fotografías de la Expotécnica ordenadas por año.">
+<meta property="og:url" content="https://www.emprendecote.online/galeria.html">
+<meta property="og:image" content="https://www.emprendecote.online/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
+<link rel="icon" href="img/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#14235C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --azul:#14235C;
+    --azul-claro:#1E3A8A;
+    --rojo:#A6192E;
+    --dorado:#C9A227;
+    --tinta:#22283A;
+    --gris:#5B6270;
+    --crema:#F7F8FB;
+    --borde:#E3E6EF;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:#fff;
+    color:var(--tinta);
+    font-family:'Source Sans 3',system-ui,sans-serif;
+    line-height:1.7;
+    font-size:1.05rem;
+  }
+
+  main{max-width:1100px;margin:0 auto;padding:2.8rem 1.5rem 4rem}
+
+  .titulo-seccion{
+    font-family:'Libre Caslon Text',serif;
+    color:var(--azul);
+    font-size:clamp(1.5rem,3.4vw,2rem);
+    text-align:center;
+    line-height:1.3;
+  }
+  .filete{width:72px;height:4px;background:var(--dorado);margin:.7rem auto 1.2rem;border-radius:2px}
+  .intro{text-align:center;color:var(--gris);max-width:620px;margin:0 auto 2rem}
+
+  /* ── Botones de año ── */
+  .anios{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;
+    margin-bottom:1.2rem;
+  }
+  .anios button{
+    font:inherit;font-weight:700;font-size:1.05rem;letter-spacing:.04em;
+    min-width:5.2rem;padding:.55rem 1.2rem;
+    border-radius:999px;cursor:pointer;
+    background:#fff;color:var(--azul);
+    border:2px solid var(--azul);
+    transition:background .2s,color .2s,transform .15s;
+  }
+  .anios button:hover{background:var(--crema);transform:translateY(-2px)}
+  .anios button:focus-visible{outline:3px solid var(--dorado);outline-offset:2px}
+  .anios button[aria-selected="true"]{
+    background:var(--azul);color:#fff;
+    box-shadow:inset 0 -3px 0 var(--dorado);
+  }
+  .anios button .cuantas{
+    display:block;font-size:.72rem;font-weight:600;letter-spacing:.06em;
+    text-transform:uppercase;opacity:.75;line-height:1.1;
+  }
+
+  .resumen{text-align:center;color:var(--gris);font-size:.95rem;margin-bottom:1.6rem}
+
+  /* ── Cuadrícula de fotos ── */
+  .cuadricula{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
+    gap:.9rem;
+    list-style:none;
+  }
+  .cuadricula button{
+    display:block;width:100%;
+    aspect-ratio:4/3;
+    padding:0;border:0;cursor:zoom-in;
+    border-radius:8px;overflow:hidden;
+    background:var(--crema);
+    box-shadow:0 2px 8px rgba(20,35,92,.12);
+    transition:transform .2s,box-shadow .2s;
+  }
+  .cuadricula button:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(20,35,92,.2)}
+  .cuadricula button:focus-visible{outline:3px solid var(--dorado);outline-offset:3px}
+  .cuadricula img{width:100%;height:100%;object-fit:cover;display:block}
+
+  .vacio{
+    text-align:center;color:var(--gris);
+    background:var(--crema);border:1px dashed var(--borde);
+    border-radius:10px;padding:3rem 1.5rem;
+  }
+  .vacio strong{color:var(--azul)}
+
+  @media (max-width:600px){
+    main{padding:2rem 1rem 3rem}
+    .cuadricula{grid-template-columns:repeat(2,1fr);gap:.6rem}
+    .anios button{min-width:4.4rem;padding:.45rem .9rem;font-size:1rem}
+  }
+
+  /* ── Visor de foto ampliada ── */
+  .visor{
+    position:fixed;inset:0;z-index:100;
+    background:rgba(6,7,15,.93);
+    display:flex;align-items:center;justify-content:center;
+    padding:2.5rem 1rem;
+    opacity:0;pointer-events:none;
+    transition:opacity .25s ease;
+  }
+  .visor.activo{opacity:1;pointer-events:auto}
+  .visor img{
+    max-width:min(1100px,95vw);
+    max-height:86vh;
+    object-fit:contain;
+    border-radius:6px;
+    box-shadow:0 20px 60px rgba(0,0,0,.6);
+  }
+  .visor .cerrar,.visor .flecha{
+    position:absolute;
+    background:rgba(255,255,255,.12);
+    border:none;color:#fff;border-radius:50%;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    transition:background .2s;
+  }
+  .visor .cerrar{top:1rem;right:1rem;width:46px;height:46px;font-size:1.5rem}
+  .visor .cerrar:hover,.visor .cerrar:focus-visible{background:var(--rojo);outline:none}
+  .visor .flecha{top:50%;transform:translateY(-50%);width:50px;height:50px;font-size:1.6rem}
+  .visor .flecha:hover,.visor .flecha:focus-visible{background:var(--azul-claro);outline:none}
+  .visor .flecha.izq{left:1rem}
+  .visor .flecha.der{right:1rem}
+  .visor .contador{
+    position:absolute;bottom:1.1rem;left:0;right:0;
+    text-align:center;color:#cfd6ea;font-size:.95rem;letter-spacing:.05em;
+  }
+  @media (max-width:600px){
+    .visor{padding:1rem .5rem}
+    .visor .flecha{width:42px;height:42px}
+    .visor .flecha.izq{left:.4rem}
+    .visor .flecha.der{right:.4rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .visor,.anios button,.cuadricula button{transition:none}
+  }
+</style>
+<link rel="stylesheet" href="css/sitio.css">
+</head>
+<body>
+
+{% include encabezado.html pagina="galeria.html" %}
+
+<main>
+  <h2 class="titulo-seccion">Galería de la Expotécnica</h2>
+  <div class="filete"></div>
+  <p class="intro">Fotografías de nuestros estudiantes y sus proyectos en cada edición. Elija un año y toque una foto para verla en grande.</p>
+
+  <div class="anios" id="anios" role="tablist" aria-label="Años de la Expotécnica"></div>
+  <p class="resumen" id="resumen" aria-live="polite"></p>
+  <ul class="cuadricula" id="cuadricula" role="tabpanel"></ul>
+  <p class="vacio" id="vacio" hidden></p>
+</main>
+
+{% include pie.html %}
+
+<div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Fotografía ampliada">
+  <button class="cerrar" id="visorCerrar" aria-label="Cerrar">✕</button>
+  <button class="flecha izq" id="visorIzq" aria-label="Fotografía anterior">‹</button>
+  <img id="visorImg" src="" alt="">
+  <button class="flecha der" id="visorDer" aria-label="Fotografía siguiente">›</button>
+  <p class="contador" id="visorContador"></p>
+</div>
+
+{% include fotos-galeria.html %}
+
+<script>
+  /* ══════════ Menú hamburguesa ══════════ */
+  const menu = document.getElementById('menu');
+  const boton = document.getElementById('botonMenu');
+  function cerrarMenu(){ menu.classList.remove('abierto'); boton.setAttribute('aria-expanded','false'); }
+  boton.addEventListener('click', () => {
+    const abierto = menu.classList.toggle('abierto');
+    boton.setAttribute('aria-expanded', abierto);
+  });
+  document.querySelectorAll('#listaMenu a').forEach(a => a.addEventListener('click', cerrarMenu));
+  document.addEventListener('click', e => {
+    if (menu.classList.contains('abierto') && !menu.contains(e.target)) cerrarMenu();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && menu.classList.contains('abierto')){ cerrarMenu(); boton.focus(); }
+  });
+
+  /* ══════════ Galería por años ══════════
+     Las fotos salen de las carpetas galeria/2023, galeria/2024…
+     La lista la arma el sitio solo, en la variable GALERIA. */
+  const anios = Object.keys(GALERIA).sort();
+  const contAnios = document.getElementById('anios');
+  const cuadricula = document.getElementById('cuadricula');
+  const resumen = document.getElementById('resumen');
+  const vacio = document.getElementById('vacio');
+  let fotosActuales = [], anioActual = null;
+
+  const texto = n => n === 1 ? '1 foto' : `${n} fotos`;
+
+  anios.forEach(anio => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('role', 'tab');
+    b.id = `anio-${anio}`;
+    b.dataset.anio = anio;
+    b.innerHTML = `${anio}<span class="cuantas">${GALERIA[anio].length ? texto(GALERIA[anio].length) : 'pronto'}</span>`;
+    b.addEventListener('click', () => mostrarAnio(anio, true));
+    contAnios.appendChild(b);
+  });
+
+  // Flechas del teclado para moverse entre años
+  contAnios.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    const i = anios.indexOf(anioActual) + (e.key === 'ArrowRight' ? 1 : -1);
+    if (i >= 0 && i < anios.length){ mostrarAnio(anios[i], true); document.getElementById(`anio-${anios[i]}`).focus(); }
+  });
+
+  function mostrarAnio(anio, guardar){
+    anioActual = anio;
+    fotosActuales = GALERIA[anio] || [];
+    contAnios.querySelectorAll('button').forEach(b => {
+      const activo = b.dataset.anio === anio;
+      b.setAttribute('aria-selected', activo);
+      b.tabIndex = activo ? 0 : -1;
+    });
+    cuadricula.setAttribute('aria-labelledby', `anio-${anio}`);
+    cuadricula.innerHTML = '';
+    if (!fotosActuales.length){
+      resumen.textContent = '';
+      vacio.innerHTML = `Todavía no hay fotos de la <strong>Expotécnica ${anio}</strong>.<br>Muy pronto las verá aquí.`;
+      vacio.hidden = false;
+    } else {
+      vacio.hidden = true;
+      resumen.textContent = `Expotécnica ${anio} · ${texto(fotosActuales.length)}`;
+      fotosActuales.forEach((f, i) => {
+        const li = document.createElement('li');
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-label', `Ver en grande la fotografía ${i + 1} de la Expotécnica ${anio}`);
+        const img = document.createElement('img');
+        img.src = encodeURI(f.mini);
+        img.alt = '';
+        img.loading = i < 8 ? 'eager' : 'lazy';
+        img.decoding = 'async';
+        b.appendChild(img);
+        b.addEventListener('click', () => abrirVisor(i));
+        li.appendChild(b);
+        cuadricula.appendChild(li);
+      });
+    }
+    if (guardar) history.replaceState(null, '', `#${anio}`);
+  }
+
+  // Año inicial: el que venga en la dirección (galeria.html#2025) o el más reciente con fotos
+  const pedido = location.hash.slice(1);
+  const conFotos = anios.filter(a => GALERIA[a].length);
+  if (anios.length){
+    mostrarAnio(anios.includes(pedido) ? pedido : (conFotos[conFotos.length - 1] || anios[anios.length - 1]), false);
+  } else {
+    vacio.textContent = 'Todavía no hay fotos en la galería.';
+    vacio.hidden = false;
+  }
+
+  /* ══════════ Visor de foto ampliada ══════════ */
+  const visor = document.getElementById('visor');
+  const visorImg = document.getElementById('visorImg');
+  const visorContador = document.getElementById('visorContador');
+  let visorIndice = 0, ultimoFoco = null;
+
+  function abrirVisor(i){
+    if (!fotosActuales.length) return;
+    if (!visor.classList.contains('activo')) ultimoFoco = document.activeElement;
+    visorIndice = (i + fotosActuales.length) % fotosActuales.length;
+    visorImg.src = encodeURI(fotosActuales[visorIndice].foto);
+    visorImg.alt = `Fotografía ${visorIndice + 1} de la Expotécnica ${anioActual}`;
+    visorContador.textContent = `${visorIndice + 1} / ${fotosActuales.length}`;
+    visor.classList.add('activo');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('visorCerrar').focus();
+    // Adelantar la descarga de la siguiente foto
+    const sig = fotosActuales[(visorIndice + 1) % fotosActuales.length];
+    if (sig) (new Image()).src = encodeURI(sig.foto);
+  }
+  function cerrarVisor(){
+    visor.classList.remove('activo');
+    document.body.style.overflow = '';
+    if (ultimoFoco) ultimoFoco.focus();
+  }
+
+  document.getElementById('visorCerrar').addEventListener('click', cerrarVisor);
+  document.getElementById('visorIzq').addEventListener('click', () => abrirVisor(visorIndice - 1));
+  document.getElementById('visorDer').addEventListener('click', () => abrirVisor(visorIndice + 1));
+  visor.addEventListener('click', e => { if (e.target === visor) cerrarVisor(); });
+  document.addEventListener('keydown', e => {
+    if (!visor.classList.contains('activo')) return;
+    if (e.key === 'Escape') cerrarVisor();
+    if (e.key === 'ArrowLeft') abrirVisor(visorIndice - 1);
+    if (e.key === 'ArrowRight') abrirVisor(visorIndice + 1);
+  });
+  let toqueX = null;
+  visor.addEventListener('touchstart', e => { toqueX = e.touches[0].clientX; }, {passive:true});
+  visor.addEventListener('touchend', e => {
+    if (toqueX === null) return;
+    const dif = e.changedTouches[0].clientX - toqueX;
+    if (Math.abs(dif) > 40) abrirVisor(visorIndice + (dif < 0 ? 1 : -1));
+    toqueX = null;
+  }, {passive:true});
+
+  // Fecha del día en el pie de página
+  document.getElementById('fechaHoy').textContent =
+    new Date().toLocaleDateString('es-CR', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+</script>
+
+</body>
+</html>
