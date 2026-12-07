@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -341,32 +343,7 @@
   <span></span><span></span><span></span><span></span><span></span><span></span>
 </div>
 
-<div class="tricolor" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-
-<header>
-  <div class="logos">
-    <img src="/img/escudo.jpg" alt="Escudo del Colegio Técnico Profesional de Educación Comercial y de Servicios, 1978" class="escudo">
-    <img src="/img/mep.jpg" alt="Ministerio de Educación Pública, Gobierno de Costa Rica" class="mep">
-    <img src="/img/cotepecos.jpg" alt="COTEPECOS · Emprendimiento e Innovación MEP" class="cotepecos">
-  </div>
-  <h1>Emprendimiento e Innovación</h1>
-  <p class="sub">Colegio Técnico Profesional de Educación Comercial y de Servicios</p>
-</header>
-
-<nav id="menu" aria-label="Menú principal">
-  <div class="nav-inner">
-    <button class="menu-toggle" id="botonMenu" aria-expanded="false" aria-controls="listaMenu">
-      <span class="etiqueta">Menú</span>
-      <span class="barras" aria-hidden="true"><span></span><span></span><span></span></span>
-    </button>
-    <ul id="listaMenu">
-      <li><a href="/index.html">Página principal</a></li>
-      <li><a href="/herramientas.html">Herramientas</a></li>
-      <li><a href="/materiales.html">Materiales</a></li>
-      <li><a href="/expotecnica.html">Expotécnica 2026</a></li>
-    </ul>
-  </div>
-</nav>
+{% include encabezado.html raiz="/" %}
 
 <main>
   <section class="bienvenida">
@@ -381,12 +358,7 @@
   </section>
 </main>
 
-<div class="tricolor" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-
-<footer>
-  <p><span class="dorado">PEI. Ing. Roberto Mora Castro</span></p>
-  <p class="fecha" id="fechaHoy"></p>
-</footer>
+{% include pie.html %}
 
 <script>
   const menu = document.getElementById('menu');

@@ -1,0 +1,11 @@
+{%- comment -%}
+  Franja tricolor y pie con el nombre y la fecha.
+  Parámetros
+    clase  clase opcional para la etiqueta footer
+{%- endcomment -%}
+<div class="tricolor" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+
+<footer{% if include.clase %} class="{{ include.clase }}"{% endif %}>
+  <p><span class="dorado">PEI. Ing. Roberto Mora Castro</span></p>
+  <p class="fecha" id="fechaHoy"></p>
+</footer>
