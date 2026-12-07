@@ -157,24 +157,16 @@
 
   main{max-width:960px;margin:0 auto;padding:3rem 1.5rem 4rem}
 
-  /* ── Carrusel + botones lado a lado ── */
-  .galeria-docs{
-    display:grid;
-    grid-template-columns:minmax(0,2fr) minmax(240px,1fr);
-    gap:2rem;
-    align-items:start;
-    margin-bottom:3.5rem;
-  }
-  @media (max-width:800px){
-    .galeria-docs{grid-template-columns:1fr}
-  }
+  /* ── Botones de documentos ── */
   .documentos{
-    display:flex;
-    flex-direction:column;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
     gap:1rem;
-    background:none;
-    box-shadow:none;
-    position:static;
+    max-width:760px;
+    margin:0 auto;
+  }
+  @media (max-width:600px){
+    .documentos{grid-template-columns:1fr}
   }
   .documentos a{
     display:block;
@@ -201,131 +193,12 @@
   }
   .filete{width:72px;height:4px;background:var(--dorado);margin:0 auto 1.8rem;border-radius:2px}
 
-  /* ── Carrusel ── */
-  .carrusel{
-    position:relative;
-    border-radius:10px;
-    overflow:hidden;
-    background:var(--crema);
-    border:1px solid var(--borde);
-    aspect-ratio:16/10;
+  .documentos a.enlace-galeria{
+    grid-column:1/-1;
+    background:var(--dorado);color:var(--azul);
+    box-shadow:inset 0 -3px 0 var(--azul);
   }
-  .carrusel .pista{
-    display:flex;
-    height:100%;
-    transition:transform .5s ease;
-  }
-  .carrusel .pista img{
-    flex:0 0 100%;
-    width:100%;height:100%;
-    object-fit:contain;   /* la foto completa, sin cortar cabezas en las verticales */
-    background:#0b0e1f;
-  }
-  /* Con muchas fotos, en lugar de puntos se muestra el número */
-  .carrusel .numero{
-    position:absolute;bottom:.8rem;left:50%;transform:translateX(-50%);
-    background:rgba(20,35,92,.8);color:#fff;
-    font-size:.88rem;font-weight:600;letter-spacing:.05em;
-    padding:.15rem .8rem;border-radius:999px;z-index:2;
-  }
-  .carrusel .numero[hidden]{display:none}
-  .carrusel .flecha{
-    position:absolute;top:50%;transform:translateY(-50%);
-    background:rgba(20,35,92,.75);
-    border:none;color:#fff;
-    width:44px;height:44px;border-radius:50%;
-    font-size:1.4rem;cursor:pointer;
-    display:flex;align-items:center;justify-content:center;
-    transition:background .2s;
-    z-index:2;
-  }
-  .carrusel .flecha:hover,.carrusel .flecha:focus-visible{background:var(--azul);outline:none}
-  .carrusel .flecha.izq{left:.8rem}
-  .carrusel .flecha.der{right:.8rem}
-  .carrusel .puntos{
-    position:absolute;bottom:.9rem;left:0;right:0;
-    display:flex;justify-content:center;gap:.5rem;z-index:2;
-  }
-  .carrusel .puntos button{
-    width:11px;height:11px;border-radius:50%;
-    border:none;cursor:pointer;
-    background:rgba(255,255,255,.55);
-    transition:background .2s,transform .2s;
-  }
-  .carrusel .puntos button[aria-current="true"]{background:var(--dorado);transform:scale(1.25)}
-  .carrusel .vacio{
-    position:absolute;inset:0;
-    display:flex;align-items:center;justify-content:center;
-    color:var(--gris);text-align:center;padding:2rem;
-  }
-  .carrusel .vacio[hidden]{display:none}
-  .carrusel .pista img{cursor:zoom-in}
-  .carrusel:focus-visible{outline:3px solid var(--dorado);outline-offset:3px}
-  .documentos a.enlace-galeria{background:var(--dorado);color:var(--azul);box-shadow:inset 0 -3px 0 var(--azul)}
   .documentos a.enlace-galeria:hover,.documentos a.enlace-galeria:focus-visible{background:#d8b43c}
-
-  /* ── Visor de foto ampliada ── */
-  .visor{
-    position:fixed;inset:0;z-index:100;
-    background:rgba(6,7,15,.93);
-    display:flex;align-items:center;justify-content:center;
-    padding:2.5rem 1rem;
-    opacity:0;pointer-events:none;
-    transition:opacity .25s ease;
-  }
-  .visor.activo{opacity:1;pointer-events:auto}
-  .visor img{
-    max-width:min(1100px,95vw);
-    max-height:88vh;
-    object-fit:contain;
-    border-radius:6px;
-    box-shadow:0 20px 60px rgba(0,0,0,.6);
-  }
-  .visor .cerrar{
-    position:absolute;top:1rem;right:1rem;
-    background:rgba(255,255,255,.12);
-    border:none;color:#fff;
-    width:46px;height:46px;border-radius:50%;
-    font-size:1.5rem;cursor:pointer;
-    display:flex;align-items:center;justify-content:center;
-    transition:background .2s;
-  }
-  .visor .cerrar:hover,.visor .cerrar:focus-visible{background:var(--rojo);outline:none}
-  .visor .flecha{
-    position:absolute;top:50%;transform:translateY(-50%);
-    background:rgba(255,255,255,.12);
-    border:none;color:#fff;
-    width:50px;height:50px;border-radius:50%;
-    font-size:1.6rem;cursor:pointer;
-    display:flex;align-items:center;justify-content:center;
-    transition:background .2s;
-  }
-  .visor .flecha:hover,.visor .flecha:focus-visible{background:var(--azul-claro);outline:none}
-  .visor .flecha.izq{left:1rem}
-  .visor .flecha.der{right:1rem}
-  .visor .contador{
-    position:absolute;bottom:1.1rem;left:0;right:0;
-    text-align:center;color:#cfd6ea;
-    font-size:.95rem;letter-spacing:.05em;
-  }
-  @media (max-width:600px){
-    .visor{padding:1rem .5rem}
-    .visor .flecha{width:42px;height:42px}
-    .visor .flecha.izq{left:.4rem}
-    .visor .flecha.der{right:.4rem}
-  }
-  @media (prefers-reduced-motion:reduce){
-    .visor{transition:none}
-  }
-
-  @media (max-width:600px){
-
-    .carrusel .flecha{width:38px;height:38px}
-  }
-  @media (prefers-reduced-motion:reduce){
-
-    .carrusel .pista{transition:none}
-  }
 </style>
 <link rel="stylesheet" href="css/sitio.css">
 </head>
@@ -350,37 +223,16 @@
 </section>
 
 <main>
-  <div class="galeria-docs">
-    <div class="carrusel" id="carrusel" aria-roledescription="carrusel" aria-label="Galería de fotografías de la Expotécnica" tabindex="0">
-      <div class="pista" id="pista"></div>
-      <button class="flecha izq" id="flechaIzq" aria-label="Fotografía anterior">‹</button>
-      <button class="flecha der" id="flechaDer" aria-label="Fotografía siguiente">›</button>
-      <div class="puntos" id="puntos"></div>
-      <p class="numero" id="numero" aria-live="polite" hidden></p>
-      <p class="vacio" id="vacio" hidden>Aún no hay fotografías en la galería.</p>
-    </div>
-
-    <div class="documentos" role="navigation" aria-label="Documentos oficiales">
-      <a href="galeria.html" class="enlace-galeria" id="verGaleria">Ver la galería de fotos</a>
-      <a href="https://adminmepcr-my.sharepoint.com/:b:/g/personal/luis_mora_castro_mep_go_cr/IQAnJd-px9NbSorEEVMspTJAARXWqJvpC6EgKwkoneLWl4o">Presentación Lineamientos</a>
-      <a href="https://adminmepcr-my.sharepoint.com/:b:/g/personal/luis_mora_castro_mep_go_cr/IQA_DDQgAJbWTqPfSxnYwUaXAdGWfTrucAIdg8Lz2Tp2T5M">Lineamientos 2026</a>
-      <a href="https://adminmepcr-my.sharepoint.com/:w:/g/personal/luis_mora_castro_mep_go_cr/IQDWPzo18UV9TqNIL-40NygIAUZuqKrvZ3ANi1luH3qOS6k?e=zYFCCw">Portada Oficial Expotécnica</a>
-      <a href="https://adminmepcr-my.sharepoint.com/:w:/g/personal/luis_mora_castro_mep_go_cr/IQCBqhpZ-Ik7S4jZqC7w6hxzAePK7ye6QA-eRknyF7W7XaE?e=4LoPlb">Bitácora</a>
-    </div>
-  </div>
+  <nav class="documentos" aria-label="Documentos oficiales">
+    <a href="https://adminmepcr-my.sharepoint.com/:b:/g/personal/luis_mora_castro_mep_go_cr/IQAnJd-px9NbSorEEVMspTJAARXWqJvpC6EgKwkoneLWl4o">Presentación Lineamientos</a>
+    <a href="https://adminmepcr-my.sharepoint.com/:b:/g/personal/luis_mora_castro_mep_go_cr/IQA_DDQgAJbWTqPfSxnYwUaXAdGWfTrucAIdg8Lz2Tp2T5M">Lineamientos 2026</a>
+    <a href="https://adminmepcr-my.sharepoint.com/:w:/g/personal/luis_mora_castro_mep_go_cr/IQDWPzo18UV9TqNIL-40NygIAUZuqKrvZ3ANi1luH3qOS6k?e=zYFCCw">Portada Oficial Expotécnica</a>
+    <a href="https://adminmepcr-my.sharepoint.com/:w:/g/personal/luis_mora_castro_mep_go_cr/IQCBqhpZ-Ik7S4jZqC7w6hxzAePK7ye6QA-eRknyF7W7XaE?e=4LoPlb">Bitácora</a>
+    <a href="galeria.html" class="enlace-galeria">Ver la galería de fotos por año</a>
+  </nav>
 </main>
 
 {% include pie.html %}
-
-{% include fotos-galeria.html %}
-
-<div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Fotografía ampliada">
-  <button class="cerrar" id="visorCerrar" aria-label="Cerrar">✕</button>
-  <button class="flecha izq" id="visorIzq" aria-label="Fotografía anterior">‹</button>
-  <img id="visorImg" src="" alt="">
-  <button class="flecha der" id="visorDer" aria-label="Fotografía siguiente">›</button>
-  <p class="contador" id="visorContador"></p>
-</div>
 
 <script>
   /* ══════════ Menú hamburguesa ══════════ */
@@ -403,152 +255,6 @@
       menu.classList.remove('abierto'); boton.setAttribute('aria-expanded','false'); boton.focus();
     }
   });
-
-  /* ══════════ Carrusel con las fotos del año más reciente ══════════
-     Las fotos salen de las carpetas galeria/2023, galeria/2024…
-     El sitio arma la lista solo, en la variable GALERIA.
-     Para agregar fotos vea galeria/LEEME.txt */
-  const aniosConFotos = Object.keys(GALERIA).filter(a => GALERIA[a].length).sort();
-  const anioCarrusel = aniosConFotos[aniosConFotos.length - 1];
-
-  const MAX_PUNTOS = 10;   // con más fotos se muestra "3 / 22" en lugar de puntos
-  let indice = 0, total = 0, temporizador = null;
-  const pista = document.getElementById('pista');
-  const puntos = document.getElementById('puntos');
-
-  function construirCarrusel(rutas){
-    total = rutas.length;
-    if (total === 0){
-      document.getElementById('vacio').hidden = false;
-      document.getElementById('flechaIzq').hidden = true;
-      document.getElementById('flechaDer').hidden = true;
-      return;
-    }
-    rutas.forEach((ruta, i) => {
-      const img = document.createElement('img');
-      img.src = encodeURI(ruta);
-      img.alt = `Fotografía ${i+1} de la Expotécnica ${anioCarrusel}`;
-      img.loading = i === 0 ? 'eager' : 'lazy';
-      img.decoding = 'async';
-      pista.appendChild(img);
-      if (total > MAX_PUNTOS) return;
-      const p = document.createElement('button');
-      p.setAttribute('aria-label', `Ir a la fotografía ${i+1}`);
-      p.addEventListener('click', () => { irA(i); reiniciarAuto(); });
-      puntos.appendChild(p);
-    });
-    irA(0);
-    iniciarAuto();
-  }
-
-  function irA(i){
-    indice = (i + total) % total;
-    pista.style.transform = `translateX(-${indice * 100}%)`;
-    puntos.querySelectorAll('button').forEach((b, j) =>
-      b.setAttribute('aria-current', j === indice ? 'true' : 'false'));
-    const numero = document.getElementById('numero');
-    numero.hidden = total <= MAX_PUNTOS;
-    numero.textContent = `${indice + 1} / ${total}`;
-  }
-
-  function iniciarAuto(){
-    if (total < 2) return;
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-      temporizador = setInterval(() => irA(indice + 1), 5000);
-    }
-  }
-  function reiniciarAuto(){ clearInterval(temporizador); iniciarAuto(); }
-
-  document.getElementById('flechaIzq').addEventListener('click', () => { irA(indice - 1); reiniciarAuto(); });
-  document.getElementById('flechaDer').addEventListener('click', () => { irA(indice + 1); reiniciarAuto(); });
-
-  // Pausar el avance automático mientras el cursor está encima
-  const carrusel = document.getElementById('carrusel');
-  carrusel.addEventListener('mouseenter', () => clearInterval(temporizador));
-  carrusel.addEventListener('mouseleave', iniciarAuto);
-
-  // Deslizar con el dedo en celular
-  let toqueX = null;
-  carrusel.addEventListener('touchstart', e => { toqueX = e.touches[0].clientX; }, {passive:true});
-  carrusel.addEventListener('touchend', e => {
-    if (toqueX === null) return;
-    const dif = e.changedTouches[0].clientX - toqueX;
-    if (Math.abs(dif) > 40){ irA(indice + (dif < 0 ? 1 : -1)); reiniciarAuto(); }
-    toqueX = null;
-  }, {passive:true});
-
-  construirCarrusel(anioCarrusel ? GALERIA[anioCarrusel].map(f => f.foto) : []);
-
-  // Pausar el avance automático si la pestaña no está a la vista
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) clearInterval(temporizador);
-    else if (!visor.classList.contains('activo')) reiniciarAuto();
-  });
-
-  // Flechas del teclado cuando el carrusel tiene el foco
-  carrusel.addEventListener('keydown', e => {
-    if (e.key === 'ArrowLeft'){ irA(indice - 1); reiniciarAuto(); }
-    if (e.key === 'ArrowRight'){ irA(indice + 1); reiniciarAuto(); }
-  });
-
-  /* ══════════ Visor de foto ampliada ══════════ */
-  const visor = document.getElementById('visor');
-  const visorImg = document.getElementById('visorImg');
-  const visorContador = document.getElementById('visorContador');
-  let visorIndice = 0;
-
-  function abrirVisor(i){
-    const imagenes = pista.querySelectorAll('img');
-    if (!imagenes.length) return;
-    visorIndice = i;
-    visorImg.src = imagenes[visorIndice].src;
-    visorImg.alt = imagenes[visorIndice].alt;
-    visorContador.textContent = `${visorIndice + 1} / ${total}`;
-    visor.classList.add('activo');
-    document.body.style.overflow = 'hidden';   // bloquear el scroll de fondo
-    clearInterval(temporizador);               // pausar el carrusel
-  }
-  function cerrarVisor(){
-    visor.classList.remove('activo');
-    document.body.style.overflow = '';
-    iniciarAuto();
-  }
-  function visorIr(paso){
-    abrirVisor((visorIndice + paso + total) % total);
-  }
-
-  // Tocar una foto del carrusel la amplía
-  pista.addEventListener('click', e => {
-    if (e.target.tagName === 'IMG'){
-      const imagenes = [...pista.querySelectorAll('img')];
-      abrirVisor(imagenes.indexOf(e.target));
-    }
-  });
-
-  document.getElementById('visorCerrar').addEventListener('click', cerrarVisor);
-  document.getElementById('visorIzq').addEventListener('click', () => visorIr(-1));
-  document.getElementById('visorDer').addEventListener('click', () => visorIr(1));
-
-  // Tocar el fondo oscuro cierra el visor
-  visor.addEventListener('click', e => { if (e.target === visor) cerrarVisor(); });
-
-  // Teclado: Escape cierra, flechas navegan
-  document.addEventListener('keydown', e => {
-    if (!visor.classList.contains('activo')) return;
-    if (e.key === 'Escape') cerrarVisor();
-    if (e.key === 'ArrowLeft') visorIr(-1);
-    if (e.key === 'ArrowRight') visorIr(1);
-  });
-
-  // Deslizar con el dedo dentro del visor
-  let visorToqueX = null;
-  visor.addEventListener('touchstart', e => { visorToqueX = e.touches[0].clientX; }, {passive:true});
-  visor.addEventListener('touchend', e => {
-    if (visorToqueX === null) return;
-    const dif = e.changedTouches[0].clientX - visorToqueX;
-    if (Math.abs(dif) > 40) visorIr(dif < 0 ? 1 : -1);
-    visorToqueX = null;
-  }, {passive:true});
 
   // Fecha del día en el pie de página
   document.getElementById('fechaHoy').textContent =
