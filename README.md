@@ -34,6 +34,12 @@ El archivo `sw.js` guarda el sitio en el dispositivo después de la primera visi
 
 Si agrega una herramienta nueva, súmela a la lista `PAGINAS` dentro de `sw.js` y agregue al final de la herramienta, antes de `</body>`, el mismo bloque de código que tienen las demás con el comentario "Guarda el sitio en el dispositivo".
 
+## Visitas
+
+Las visitas se cuentan con GoatCounter y se ven en https://rmc1495.goatcounter.com
+
+No usa cookies ni guarda datos personales. Si agrega una herramienta nueva, copie al final de ella, antes de `</body>`, la línea que empieza con `<script data-goatcounter` que tienen las demás.
+
 ## Fotos del carrusel
 
 Las instrucciones están en `galeria/LEEME.txt`.
