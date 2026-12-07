@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -394,32 +396,7 @@
 </head>
 <body>
 
-<div class="tricolor" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-
-<header>
-  <div class="logos">
-    <img src="img/escudo.jpg" alt="Escudo del Colegio Técnico Profesional de Educación Comercial y de Servicios, 1978" class="escudo">
-    <img src="img/mep.jpg" alt="Ministerio de Educación Pública, Gobierno de Costa Rica" class="mep">
-    <img src="img/cotepecos.jpg" alt="COTEPECOS · Emprendimiento e Innovación MEP" class="cotepecos">
-  </div>
-  <h1>Emprendimiento e Innovación</h1>
-  <p class="sub">Colegio Técnico Profesional de Educación Comercial y de Servicios</p>
-</header>
-
-<nav id="menu" aria-label="Menú principal">
-  <div class="nav-inner">
-    <button class="menu-toggle" id="botonMenu" aria-expanded="false" aria-controls="listaMenu">
-      <span class="etiqueta">Menú</span>
-      <span class="barras" aria-hidden="true"><span></span><span></span><span></span></span>
-    </button>
-    <ul id="listaMenu">
-      <li><a href="index.html">Página principal</a></li>
-      <li><a href="herramientas.html">Herramientas</a></li>
-      <li><a href="materiales.html">Materiales</a></li>
-      <li><a href="expotecnica.html" aria-current="page">Expotécnica 2026</a></li>
-    </ul>
-  </div>
-</nav>
+{% include encabezado.html pagina="expotecnica.html" %}
 
 <section class="hero">
   <h2 class="hero-titulo">Cuarta edición de la Expotécnica <span class="anio">2026</span></h2>
@@ -456,12 +433,7 @@
   </div>
 </main>
 
-<div class="tricolor" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-
-<footer>
-  <p><span class="dorado">PEI. Ing. Roberto Mora Castro</span></p>
-  <p class="fecha" id="fechaHoy"></p>
-</footer>
+{% include pie.html %}
 
 <div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Fotografía ampliada">
   <button class="cerrar" id="visorCerrar" aria-label="Cerrar">✕</button>

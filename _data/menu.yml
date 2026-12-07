@@ -1,0 +1,15 @@
+# Menú principal del sitio.
+# Para agregar una sección, copie un bloque y cambie el título y el enlace.
+# El orden de esta lista es el orden en que aparece en el menú.
+
+- titulo: Página principal
+  enlace: index.html
+
+- titulo: Herramientas
+  enlace: herramientas.html
+
+- titulo: Materiales
+  enlace: materiales.html
+
+- titulo: Expotécnica 2026
+  enlace: expotecnica.html
