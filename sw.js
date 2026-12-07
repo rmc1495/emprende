@@ -11,7 +11,7 @@
   funcione sin internet aunque el estudiante nunca la haya abierto.
 */
 
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = 'cote-emprende-' + VERSION;
 
 const PAGINAS = [
@@ -21,6 +21,7 @@ const PAGINAS = [
   '/materiales.html',
   '/expotecnica.html',
   '/404.html',
+  '/css/sitio.css',
   '/herramientas/calculadoracostos.html',
   '/herramientas/calculadoraEnergia.html',
   '/herramientas/canvas.html',
@@ -52,16 +53,14 @@ const LIBRERIAS = [
   'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',
   'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js',
   'https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js',
-  'https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js',
-  'https://cdn.tailwindcss.com'
+  'https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js'
 ];
 
 // Sitios externos cuyos archivos se pueden guardar para usar sin internet.
 const EXTERNOS = [
   'fonts.googleapis.com',
   'fonts.gstatic.com',
-  'cdnjs.cloudflare.com',
-  'cdn.tailwindcss.com'
+  'cdnjs.cloudflare.com'
 ];
 
 const SIN_CONEXION = `<!DOCTYPE html>

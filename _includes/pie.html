@@ -1,11 +1,10 @@
 {%- comment -%}
-  Franja tricolor y pie con el nombre y la fecha.
-  Parámetros
-    clase  clase opcional para la etiqueta footer
+  Franja tricolor, pie con el nombre y la fecha, uso sin internet y contador de visitas.
+  Los estilos están en css/sitio.css.
 {%- endcomment -%}
 <div class="tricolor" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
 
-<footer{% if include.clase %} class="{{ include.clase }}"{% endif %}>
+<footer class="sitio-footer">
   <p><span class="dorado">PEI. Ing. Roberto Mora Castro</span></p>
   <p class="fecha" id="fechaHoy"></p>
 </footer>
