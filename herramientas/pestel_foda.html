@@ -1069,6 +1069,12 @@ function loadJSONText(str) {
   try {
     const snap = JSON.parse(str);
     if (!snap.data) throw 0;
+    // Evita cargar un archivo de otro análisis, que dejaría este en blanco
+    if (snap.appName && snap.appName !== TOOLS[t].app) {
+      const otra = Object.values(TOOLS).find(x => x.app === snap.appName);
+      showToast('✗ Ese archivo es de ' + (otra ? otra.name : 'otra herramienta') + '. Ábralo en esa sección.', 'err');
+      return;
+    }
     applySnap(t, snap);
     autoSave(t);
     closeModal('loadModal');
