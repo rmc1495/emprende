@@ -47,4 +47,4 @@ Cada año tiene su carpeta dentro de `galeria/`, por ejemplo `galeria/2026/`. Pa
 
 Unos minutos después GitHub las achica solo, las gira bien y les borra la ubicación GPS del celular. Eso lo hace `.github/workflows/fotos.yml` y se puede ver en la pestaña **Actions**.
 
-Las fotos aparecen en la página Galería, ordenadas por año, y el carrusel de Expotécnica muestra el año más reciente que tenga fotos. Las instrucciones completas, incluso cómo agregar un año nuevo, están en `galeria/LEEME.txt`.
+Las fotos aparecen en la página Galería, ordenadas por año. Las instrucciones completas, incluso cómo agregar un año nuevo, están en `galeria/LEEME.txt`.

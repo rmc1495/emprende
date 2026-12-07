@@ -15,8 +15,7 @@ las pasa a formato .webp y les borra la ubicación GPS del celular.
 Por eso, si vuelve a la carpeta, verá que cambiaron a .webp
 Eso es normal.
 
-Las fotos aparecen en la página Galería y en el carrusel de Expotécnica.
-El carrusel muestra el año más reciente que tenga fotos.
+Las fotos aparecen en la página Galería, ordenadas por año.
 
 PARA AGREGAR UN AÑO NUEVO, por ejemplo 2028
 1. Abra la carpeta galeria
@@ -30,4 +29,3 @@ PARA BORRAR UNA FOTO
 y elija "Delete file". Su miniatura se borra sola.
 
 La carpeta galeria/miniaturas la maneja GitHub. No hace falta tocarla.
-Consejo: las fotos horizontales se ven mejor en el carrusel.
