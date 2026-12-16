@@ -10,8 +10,10 @@ Para agregar una sección, abra ese archivo y copie un bloque como este al final
 
 ```yaml
 - titulo: Nombre que se ve en el menú
-  enlace: archivo.html
+  enlace: /direccion-corta
 ```
+
+El enlace va con / al inicio y sin .html, por ejemplo `/materiales`. Así la barra del navegador muestra la dirección corta.
 
 Para quitar una sección, borre su bloque completo. Para cambiar el orden, mueva los bloques.
 
