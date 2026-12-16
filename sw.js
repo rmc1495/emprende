@@ -9,33 +9,33 @@
 
   Si agrega una herramienta nueva, súmela a la lista PAGINAS para que
   funcione sin internet aunque el estudiante nunca la haya abierto.
+  Use la dirección corta, sin .html, por ejemplo '/herramientas/canvas'.
 */
 
-const VERSION = 'v4';
+const VERSION = 'v5';
 const CACHE = 'cote-emprende-' + VERSION;
 
 const PAGINAS = [
   '/',
-  '/index.html',
-  '/herramientas.html',
-  '/materiales.html',
-  '/expotecnica.html',
-  '/galeria.html',
-  '/Simulacro.html',
+  '/herramientas',
+  '/materiales',
+  '/expotecnica',
+  '/galeria',
+  '/simulacro',
   '/404.html',
   '/css/sitio.css',
-  '/herramientas/calculadoracostos.html',
-  '/herramientas/calculadoraEnergia.html',
-  '/herramientas/canvas.html',
-  '/herramientas/carretica.html',
-  '/herramientas/desingthinking.html',
-  '/herramientas/mapa_empatia.html',
-  '/herramientas/negociacion.html',
-  '/herramientas/pestel_foda.html',
-  '/herramientas/pmv.html',
-  '/herramientas/ruleta.html',
-  '/herramientas/scamperejer.html',
-  '/herramientas/scamperexp.html',
+  '/herramientas/calculadoracostos',
+  '/herramientas/calculadoraEnergia',
+  '/herramientas/canvas',
+  '/herramientas/carretica',
+  '/herramientas/desingthinking',
+  '/herramientas/mapa_empatia',
+  '/herramientas/negociacion',
+  '/herramientas/pestel_foda',
+  '/herramientas/pmv',
+  '/herramientas/ruleta',
+  '/herramientas/scamperejer',
+  '/herramientas/scamperexp',
   '/img/escudo.jpg',
   '/img/mep.jpg',
   '/img/cotepecos.jpg',
@@ -129,13 +129,27 @@ async function paginaPrimeroInternet(pedido) {
     if (respuesta.ok) cache.put(pedido, respuesta.clone());
     return respuesta;
   } catch (error) {
-    const guardada = await cache.match(pedido, { ignoreSearch: true });
+    const guardada = await buscarPagina(cache, pedido);
     if (guardada) return guardada;
     return new Response(SIN_CONEXION, {
       status: 503,
       headers: { 'Content-Type': 'text/html; charset=utf-8' }
     });
   }
+}
+
+// Una misma página puede pedirse como /materiales, /materiales.html o /index.html.
+// Si no está guardada con la dirección pedida, se prueba con la otra forma.
+async function buscarPagina(cache, pedido) {
+  const opciones = { ignoreSearch: true };
+  const guardada = await cache.match(pedido, opciones);
+  if (guardada) return guardada;
+  const url = new URL(pedido.url);
+  let otra = null;
+  if (url.pathname === '/index.html') otra = '/';
+  else if (url.pathname.endsWith('.html')) otra = url.pathname.slice(0, -5);
+  else if (!url.pathname.endsWith('/')) otra = url.pathname + '.html';
+  return otra ? cache.match(otra, opciones) : undefined;
 }
 
 // Imágenes, fuentes y librerías: se entrega la copia guardada al instante
