@@ -5,6 +5,7 @@
     pagina    archivo de la página actual, para marcarla en el menú
     raiz      "/" en páginas que pueden abrirse desde cualquier carpeta, como 404.html
     variante  "herramientas" usa div en lugar de header, porque esa página tiene su propio header
+    extra     HTML que se agrega dentro de la barra del menú, como el reloj del Simulacro
 {%- endcomment -%}
 {%- assign raiz = include.raiz | default: "" -%}
 {%- if include.variante == "herramientas" -%}
@@ -35,5 +36,8 @@
       <li><a href="{{ raiz }}{{ item.enlace }}"{% if item.enlace == include.pagina %} aria-current="page"{% endif %}>{{ item.titulo }}</a></li>
 {%- endfor %}
     </ul>
+{%- if include.extra %}
+    {{ include.extra }}
+{%- endif %}
   </div>
 </nav>
